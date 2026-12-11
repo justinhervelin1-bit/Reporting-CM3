@@ -247,6 +247,58 @@ body:not(.edit) .smi{cursor:default}
 .bulletin svg text{fill:#444} .bulletin svg text.dl{fill:#111}
 .bulletin svg .grid line{stroke:#ddd} .bulletin svg .target{stroke:#808080}
 
+/* ------------- Bilan annuel (A4 portrait, format client) ------------- */
+.bilwrap{background:#fff;border-radius:10px;padding:8px;overflow:auto}
+.bilan{width:748px;margin:0 auto;font-family:"Barlow","Segoe UI",Arial,sans-serif;color:#111;background:#fff;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bilan *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bil-top{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-bottom:12px}
+.bil-l,.bil-r{display:flex;flex-direction:column;gap:6px}
+.bil-band{background:#bdd7ee;border:1px solid #1f3864;color:#1f3864;text-align:center;display:grid;place-items:center;padding:8px 10px}
+.bil-band .t1{font-family:"Barlow Condensed","Barlow",Arial,sans-serif;font-size:34px;font-weight:700;letter-spacing:1px;line-height:1.05}
+.bil-band .t2{font-size:12.5px;font-weight:600;margin-top:2px}
+.bil-band.lab{font-size:13.5px;font-weight:700;line-height:1.2;min-height:50px}
+.bil-cnt{background:#000;color:#19d419;font-family:"Barlow Condensed","Barlow",Arial,sans-serif;font-size:50px;font-weight:700;
+  text-align:center;line-height:1;padding:9px 6px;flex:1;display:grid;place-items:center}
+.bil-cnt.warn{color:#ffb020}
+.bil-cnt small{display:block;font-family:"Barlow",Arial,sans-serif;font-size:10.5px;font-weight:500;color:#cfd8e3;margin-top:3px}
+.bil-faits{border:1px solid #1f3864;flex:1;display:flex;gap:14px;align-items:center;padding:12px 14px}
+.bil-faits .lg{width:150px;flex:none}
+.bil-faits .lg svg,.bil-faits .lg img{width:100%;max-height:80px;display:block}
+.bil-faits h4{font-family:"Barlow Condensed","Barlow",Arial,sans-serif;font-size:19px;color:#c00000;letter-spacing:.5px;margin:0 0 5px}
+.bil-faits ul{margin:0;padding-left:16px}
+.bil-faits li{font-size:11.5px;line-height:1.3;margin-bottom:2px}
+.bil-mid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.bil-box{border:2px solid #000;padding:8px 10px}
+.bil-box>h5{font-family:"Barlow Condensed","Barlow",Arial,sans-serif;font-size:19px;font-weight:700;text-align:center;letter-spacing:.6px;margin:0 0 7px;color:#111}
+.bil-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.bil-tbl th,.bil-tbl td{border:1px solid #7f7f7f;padding:7px 4px;text-align:center;white-space:nowrap;color:#111;position:static;
+  text-transform:none;letter-spacing:0}
+.bil-tbl th{background:#bfbfbf;font-size:13px;font-weight:600}
+.bil-tbl th.sub{font-size:11.5px}
+.bil-tbl th.vide{background:#fff;border:0}
+.bil-tbl td.lab{text-align:left;font-weight:700;background:#fff;padding-left:6px}
+.bil-tbl td{font-weight:700;font-size:13.5px}
+.bil-tbl td.g{background:#92d050} .bil-tbl td.o{background:#f4b183}
+.bil-tbl td.r{background:#ff0000;color:#fff} .bil-tbl td.nt{background:#fff}
+.bil-tbl td.na{background:#d9d9d9;color:#555;font-weight:500}
+.bil-leg{font-size:9.5px;color:#555;margin-top:5px;line-height:1.3}
+.bil-sub{text-align:center;font-size:12px;font-weight:700;line-height:1.25;margin-bottom:2px}
+.bil-call{border:2px solid #000;border-radius:8px;background:#dbe9f7;text-align:center;font-size:16px;font-weight:700;padding:7px 8px;margin:6px 14px 4px}
+.bil-obj{text-align:center;font-size:10.5px;color:#333;line-height:1.3}
+.bil-bot{border:1px solid #1f3864;padding:10px 12px}
+.bil-bot>h5{font-family:"Barlow Condensed","Barlow",Arial,sans-serif;font-size:19px;font-weight:700;letter-spacing:.6px;margin:0 0 8px;color:#1f3864}
+.bil-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.bt{border:1px solid #9aa7b6;background:#f2f2f2;text-align:center;padding:7px 5px}
+.bt .l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:#333;line-height:1.2;min-height:24px;display:grid;place-items:center}
+.bt .v{font-family:"Barlow Condensed","Barlow",Arial,sans-serif;font-size:27px;font-weight:700;line-height:1.05;color:#111}
+.bt .s{font-size:9.5px;color:#444;margin-top:1px}
+.bt.good{background:#d8efc0;border-color:#7fb24a} .bt.mid{background:#fbe0c8;border-color:#e09a5c} .bt.bad{background:#f8c9c9;border-color:#d05a5a}
+.bil-slogan{margin-top:9px;font-size:12px;font-weight:600;font-style:italic;color:#1f3864;text-align:center}
+.bil-foot{margin-top:6px;font-size:9.5px;color:#666;text-align:right}
+.bilan svg text{fill:#444} .bilan svg text.dl{fill:#111}
+.bilan svg .grid line{stroke:#ddd}
+
 @media print{
   @page{size:A4 landscape;margin:6mm}
   html,body{background:#fff!important;padding:0;color:#111}
@@ -265,6 +317,12 @@ body:not(.edit) .smi{cursor:default}
   .prt table{font-size:9.5px;border-collapse:collapse}
   .prt th,.prt td{border:1px solid #bbb;padding:3px 4px}
   .prt th{background:#e8eef5!important;color:#111!important}
+  /* Bilan annuel : masqué à l'impression du bulletin mensuel, seul visible quand on l'imprime */
+  .bilancard{display:none!important}
+  body.pbilan .card,body.pbilan #app>.note{display:none!important}
+  body.pbilan .card.bilancard{display:block!important}
+  .bilwrap{padding:0;border-radius:0;overflow:visible}
+  body.pbilan .bilan{width:auto;margin:0 1px}
 }
 @media (max-width:960px){ .g4{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:700px){
@@ -2020,6 +2078,7 @@ function viewBul(){
     <div class="bul-foot"><span>Slogan ${STATE.year} : « ${esc(y.politique.slogan)} »</span><span style="margin-left:auto">${esc(DB.entreprise.certif)} — validité ${esc(DB.entreprise.valide)}</span></div>
   </div></div></div>`);
   app.appendChild(bul);
+  app.appendChild(bilanAnnuel());
   setTimeout(()=>{
     const pf=bul.querySelector("#pFlash");
     if(pf){ pf.appendChild(stackChart({labels:MOIS_C,series:flashRows,height:162}));
@@ -2081,6 +2140,138 @@ function viewBul(){
     ed.querySelectorAll("#flM,#flD,#flT").forEach(i=>{ if(!STATE.edit) i.disabled=true; });
   },0);
   return app;
+}
+/* ============================== BILAN ANNUEL ============================
+   Page A4 portrait destinée à être remise à un client : indicateurs de
+   l'exercice affiché et de l'exercice précédent. Aucun nom de collaborateur
+   n'y figure. Trame reprise du bulletin de l'intranet HSE, habillée CM3. */
+function dernierMoisSaisi(year){
+  let k=-1; DB.years[year].months.forEach((m,i)=>{ if(n(m.h)>0||n(m.eff)>0) k=i; }); return k;
+}
+/* Exercice en cours : nombre de jours écoulés depuis la date de référence
+   (jj/mm/aaaa) jusqu'à aujourd'hui. Exercice clos, ou date illisible : valeur
+   saisie dans « Compteur & période ». */
+function joursDepuisDernierAT(year){
+  const y=DB.years[year], now=new Date();
+  const m=String(y.jourssansAT.ref||"").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(year===now.getFullYear() && m){
+    const j=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(+m[3],+m[2]-1,+m[1]))/86400000);
+    if(j>=0) return j;
+  }
+  return n(y.jourssansAT.valeur);
+}
+function printBilan(){
+  const st=document.createElement("style"); st.id="pgBilan";
+  st.textContent="@page{size:A4 portrait;margin:8mm}";
+  document.head.appendChild(st);
+  document.body.classList.add("pbilan");
+  const titre=document.title; document.title="Bilan HSE CM3 "+STATE.year;
+  const fin=()=>{ document.body.classList.remove("pbilan"); st.remove(); document.title=titre; removeEventListener("afterprint",fin); };
+  addEventListener("afterprint",fin);
+  window.print();
+}
+/* Histogramme mensuel du bilan : 12 barres, valeur au-dessus, rythme cible en pointillé */
+function bilanBarres(vals,cible){
+  const W=330,H=186,PL=22,PR=8,PT=26,PB=22, iw=W-PL-PR, ih=H-PT-PB;
+  const sc=niceScale(Math.max(1,cible||0,...vals)*1.1,true), max=sc.max, grp=iw/12, bw=grp*0.62;
+  const svg=sv("svg",{viewBox:`0 0 ${W} ${H}`,width:"100%",role:"img","aria-label":"Remontées terrain suivies par mois"});
+  svg.style.display="block";
+  const g=sv("g",{class:"grid"});
+  sc.ticks.forEach(v=>{ const yy=PT+ih-ih*v/max;
+    g.appendChild(sv("line",{x1:PL,x2:W-PR,y1:yy,y2:yy}));
+    const tx=sv("text",{x:PL-4,y:yy+3.5,"text-anchor":"end","font-size":"10"}); tx.textContent=fmt(v,sc.dec); g.appendChild(tx); });
+  svg.appendChild(g);
+  vals.forEach((v,i)=>{ const cx=PL+grp*i+grp/2, hh=v>0? Math.max(2,ih*v/max):0, yy=PT+ih-hh;
+    if(v>0){ svg.appendChild(sv("rect",{x:cx-bw/2,y:yy,width:bw,height:hh,rx:2,fill:"#2a78d6"}));
+      const tv=sv("text",{x:cx,y:yy-3,"text-anchor":"middle",class:"dl","font-size":"11"}); tv.textContent=fmt(v,0); svg.appendChild(tv); }
+    const tl=sv("text",{x:cx,y:H-7,"text-anchor":"middle","font-size":"9.5"}); tl.textContent=MOIS_C[i]; svg.appendChild(tl); });
+  if(cible>0){ const yy=PT+ih-ih*cible/max;
+    svg.appendChild(sv("line",{x1:PL,x2:W-PR,y1:yy,y2:yy,stroke:"#1f3864","stroke-width":1.3,"stroke-dasharray":"5 3"}));
+    svg.appendChild(sv("line",{x1:W-PR-150,x2:W-PR-128,y1:7,y2:7,stroke:"#1f3864","stroke-width":1.3,"stroke-dasharray":"5 3"}));
+    const tc=sv("text",{x:W-PR,y:10.5,"text-anchor":"end",class:"dl","font-size":"10",style:"fill:#1f3864"});
+    tc.textContent="rythme cible : "+fmt(cible,1)+" / mois"; svg.appendChild(tc); }
+  svg.appendChild(sv("line",{x1:PL,x2:W-PR,y1:PT+ih,y2:PT+ih,stroke:"#7f7f7f"}));
+  return svg;
+}
+function bilanAnnuel(){
+  const year=STATE.year, y=DB.years[year], t=yearTotals(year), x=y.extras;
+  const py=year-1, tp=DB.years[py]? yearTotals(py):null;
+  const cy=new Date().getFullYear(), k=dernierMoisSaisi(year), enCours=(year===cy);
+  const arrete = k<0? "Aucune donnée saisie sur l'exercice"
+    : ((year<cy||k===11)? "Exercice complet — janvier à décembre "+year : "Données arrêtées à fin "+MOIS[k].toLowerCase()+" "+year);
+  const CL={good:"g",mid:"o",bad:"r"};
+  const td=(v,st,d)=>`<td class="${CL[st]||"nt"}">${fmt(v,d||0)}</td>`;
+  const NA=`<td class="na">—</td>`, VIDE=`<td class="na"></td>`;
+  /* Une ligne du tableau : deux cellules (CM3, intérim) par exercice */
+  const LIG=[
+    ["AT avec arrêt",(T,a)=>td(T.ataa,statutDe(T.ataa,0,"max",a,RG_AT))+td(T.atI,statutDe(T.atI,0,"max",a,RG_AT))],
+    ["Jours d'arrêt",(T,a)=>td(T.jours,statutDe(T.jours,20,"max",a))+NA],
+    ["AT sans arrêt",(T,a)=>td(T.atsa,statutDe(T.atsa,0,"max",a,RG_ATSA))+NA],
+    ["AT bénins",(T,a)=>td(T.ben,"")+NA],
+    ["Taux de gravité",(T,a)=>td(T.tg,statutDe(T.tg,0,"max",a),2)+VIDE],
+    ["Taux de fréquence",(T,a)=>td(T.tf1,statutDe(T.tf1,0,"max",a),2)+VIDE]
+  ];
+  const faits=(y.faits.secu||[]).concat(y.faits.sante||[],y.faits.env||[],y.faits.divers||[]);
+  const jsa=joursDepuisDernierAT(year);
+  const remTx=t.remCibleAn? t.rem/t.remCibleAn*100 : 0;
+  const pl=(v,mot)=>fmt(v,0)+" "+mot+(n(v)>1?"s":"");
+  const tuile=(lab,val,sub,st)=>`<div class="bt ${st==="good"||st==="mid"||st==="bad"?st:""}"><div class="l">${lab}</div><div class="v">${val}</div><div class="s">${sub}</div></div>`;
+  const TU=[
+    ["QHP réalisés",fmt(t.qhpN,0),"objectif 12 / an",statutDe(t.qhpN,12,"cumul",year)],
+    ["Participation aux QHP",pct(t.qhpTaux),"objectif 80 %",statutDe(t.qhpTaux,80,"min",year)],
+    ["Visites terrain",fmt(t.vms,0),"objectif 12 / an",statutDe(t.vms,12,"cumul",year)],
+    ["Remontées terrain suivies",fmt(t.rem,0),"objectif "+fmt(t.remCibleAn,0)+" / an",statutDe(t.rem,t.remCibleAn,"cumul",year)],
+    ["Formations réalisées",fmt(t.formNb,0),"sur l'exercice",""],
+    ["Personnel formé SST",pct(x.sst),"objectif 50 %",statutDe(x.sst,50,"min",year,V_SST)],
+    ["Vérifications périodiques",pct(t.vgpTaux),"objectif 100 %",statutDe(t.vgpTaux,100,"min",year)],
+    ["Avancement du plan d'actions",pct(t.pa),"objectif 75 %",statutDe(t.pa,75,"min",year)]
+  ];
+  const cb=el(`<div class="card bilancard">
+    <h2 class="noprint"><span class="bar"></span>Bilan annuel HSE ${year} — format client</h2>
+    <p class="sub noprint">Une page A4 portrait reprenant les indicateurs de l'exercice ${year}${tp?" et de "+py:""}, sans aucun nom de collaborateur.
+      Changez d'exercice avec le sélecteur d'année de l'en-tête. Le bouton ouvre la boîte d'impression : choisissez <b>« Enregistrer au format PDF »</b>, orientation portrait. Les faits marquants sont ceux saisis plus bas dans « Contenu du bulletin ».</p>
+    <div class="row noprint" style="margin-bottom:12px"><button class="btn btn-primary" id="btnBilan">📄 Générer le bilan annuel ${year} en PDF</button></div>
+    <div class="bilwrap"><div class="bilan" id="bilRoot">
+      <div class="bil-top">
+        <div class="bil-l">
+          <div class="bil-band"><div><div class="t1">BILAN HSE ${year}</div><div class="t2">${esc(arrete)}</div></div></div>
+          <div class="bil-faits"><div class="lg">${logoHTML(80)}</div>
+            <div><h4>FAITS MARQUANTS HSE :</h4><ul>${faits.map(f=>`<li>${esc(f)}</li>`).join("")||"<li>—</li>"}</ul></div></div>
+        </div>
+        <div class="bil-r">
+          <div class="bil-band lab"><div>${enCours?"AT AVEC ARRÊT DEPUIS LE 1<sup>er</sup>&nbsp;JANVIER":"AT AVEC ARRÊT SUR L'EXERCICE"}</div></div>
+          <div class="bil-cnt${n(t.ataa)>0?" warn":""}">${fmt(t.ataa,0)}</div>
+          <div class="bil-band lab"><div>${enCours?"Nb de jours depuis le dernier AT avec arrêt":"Jours sans AT avec arrêt en fin d'exercice"}</div></div>
+          <div class="bil-cnt"><div>${fmt(jsa,0)}${y.jourssansAT.ref?`<small>depuis le ${esc(y.jourssansAT.ref)}</small>`:""}</div></div>
+        </div>
+      </div>
+      <div class="bil-mid">
+        <div class="bil-box"><h5>REPORTING</h5>
+          <table class="bil-tbl">
+            <tr><th class="vide"></th><th colspan="2">${tp?py:"—"}</th><th colspan="2">${year}</th></tr>
+            <tr><th class="vide"></th><th class="sub">CM3</th><th class="sub">Intérim</th><th class="sub">CM3</th><th class="sub">Intérim</th></tr>
+            ${LIG.map(([lab,f])=>`<tr><td class="lab">${lab}</td>${tp?f(tp,py):NA+NA}${f(t,year)}</tr>`).join("")}
+          </table>
+          <div class="bil-leg">Taux de fréquence = AT avec arrêt × 1 000 000 / heures travaillées. Taux de gravité = jours d'arrêt × 1 000 / heures travaillées.
+            Intérim : accidents du travail déclarés, tous types confondus.${enCours&&k<11&&k>=0?" Exercice "+year+" en cours : cumul partiel.":""}</div>
+        </div>
+        <div class="bil-box"><h5>REMONTÉES TERRAIN</h5>
+          <div class="bil-sub">Remontées terrain suivies par mois<br>(objectif : ${fmt(DB.settings.remParPers,0)} par collaborateur et par an)</div>
+          <div id="bilChart"></div>
+          <div class="bil-call">${pl(t.vigR,"Vigiminute")} et ${pl(t.rem,"Remontée")}</div>
+          <div class="bil-obj">${fmt(t.remCibleAn,0)} remontées attendues sur l'année — réalisé à <b>${pct(remTx)}</b><br>
+            Vigiminute : analyse de risque réalisée avant une tâche.</div>
+        </div>
+      </div>
+      <div class="bil-bot"><h5>ANIMATION ET PRÉVENTION</h5>
+        <div class="bil-tiles">${TU.map(u=>tuile(u[0],u[1],u[2],u[3])).join("")}</div>
+        <div class="bil-slogan">Slogan ${year} : « ${esc(y.politique.slogan)} »</div>
+      </div>
+      <div class="bil-foot">CM3 — ${esc(DB.entreprise.certif)} · bilan généré le ${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})} depuis le Reporting HSE CM3</div>
+    </div></div></div>`);
+  cb.querySelector("#bilChart").appendChild(bilanBarres(y.months.map(m=>n(m.rem)), t.remCibleAn/12));
+  cb.querySelector("#btnBilan").onclick=printBilan;
+  return cb;
 }
 function printFull(){
   const y=Y(), L=indicateurs(STATE.year), qc=trimestreCourant(), qa=trimestreAnalyse();
